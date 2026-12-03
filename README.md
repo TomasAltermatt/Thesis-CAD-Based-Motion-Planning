@@ -32,3 +32,16 @@ This is to compare joint angle differences, move/hold scores between the origina
 ```bash
 python result_scripts/ablation_study.py
 ```
+
+
+## Video Rendering
+To get the render videos for either OpenGL or Blender, the commands are
+
+```
+bash rendering/run_rendering_opengl.sh EXP_NAME ASSEMBLY_NAME PIPELINE
+
+bash rendering/run_rendering_blender.sh EXP_NAME ASSEMBLY_NAME PIPELINE
+
+```
+
+Where ```PIPELINE``` is either ```new``` or ```original```

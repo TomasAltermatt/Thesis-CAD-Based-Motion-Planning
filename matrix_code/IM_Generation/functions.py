@@ -96,27 +96,25 @@ def check_2d_aabb_overlap(bounds_a, bounds_b, extraction_axis, buffer=DISTANCE_T
           # No overlap
         return (overlap_region, 0)
     
-    # Check COAABB overlap
-    a_lims = [(a_min_u, a_max_u), (a_min_v, a_max_v)]
-    b_lims = [(b_min_u, b_max_u), (b_min_v, b_max_v)]
-    coaabb_overlap = check_COAABB_overlap(a_lims, b_lims)
+    coaabb_overlap = check_COAABB_overlap([(a_min_u, a_max_u), (a_min_v, a_max_v)], 
+                                          [(b_min_u, b_max_u), (b_min_v, b_max_v)])
 
-    # Case 2: AABBs overlap but COAABBs do not (We need to check PFs) --> Return -2
     if not coaabb_overlap:
         return (overlap_region, -2)
 
+    # --- THE CORRECTED W-AXIS CHECK ---
     a_min_w, a_max_w = bounds_a[0][w_axis], bounds_a[1][w_axis]
     b_min_w, b_max_w = bounds_b[0][w_axis], bounds_b[1][w_axis]
 
-    overlap_result = None
-    if a_min_w > b_max_w + buffer:
-         overlap_result = -2 
-    elif b_min_w > a_max_w + buffer:
-        overlap_result = -2   
+    if b_min_w >= a_max_w:
+        # A is strictly BEFORE B. Moving +W guarantees a crash.
+        return (overlap_region, 1) 
+    elif a_min_w >= b_max_w:
+        # A is strictly AFTER B. Moving -W guarantees a crash.
+        return (overlap_region, -1)
     else:
-        overlap_result = -2   
-
-    return (overlap_region, overlap_result)
+        # Their bounding volumes intersect statically on the W axis. Crash in both directions.
+        return (overlap_region, -2)
 
     # Note: The return values are as follows:
     #  0: No overlap at all (AABBs don't even touch)
@@ -127,8 +125,8 @@ def check_2d_aabb_overlap(bounds_a, bounds_b, extraction_axis, buffer=DISTANCE_T
     #  2: A cannot be extracted in either direction without colliding with B
 
 def check_COAABB_overlap(a_lims, b_lims, epsilon=0.05):
-    # ENGINEERING CAP: Maximum shrink in mm. 
-    # Prevents massive parts from shrinking so much that they sever shallow joints!
+    # This evaluates standard 2D Intersection (Box-in-Box or Overlap),
+    # not a strict Cruciform. This ensures pegs inside holes are caught!
     max_shrink = 0.5 
 
     # --- PART A CORE CALCULATION ---
