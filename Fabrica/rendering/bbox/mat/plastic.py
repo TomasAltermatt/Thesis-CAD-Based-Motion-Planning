@@ -25,11 +25,11 @@ class PlasticMat(BaseMat):
         mix_rgb_node, ao_node, _ = self.add_ao(ao_strength, ao_distance)
 
         bsdf_node.inputs['Roughness'].default_value = roughness
-        bsdf_node.inputs['Sheen Tint'].default_value = sheen_tint
-        bsdf_node.inputs['Specular IOR Level'].default_value = specular_ior_level
+        bsdf_node.inputs['Sheen Tint'].default_value = 0.5
+        bsdf_node.inputs['Specular'].default_value = specular_ior_level
         bsdf_node.inputs['IOR'].default_value = ior
-        bsdf_node.inputs['Transmission Weight'].default_value = transmission_weight
-        bsdf_node.inputs['Coat Roughness'].default_value = coat_roughness
+        bsdf_node.inputs['Transmission'].default_value = transmission_weight
+        bsdf_node.inputs['Clearcoat Roughness'].default_value = coat_roughness
 
         links.new(bc_node.outputs['Color'], ao_node.inputs['Color'])
         links.new(mix_rgb_node.outputs['Color'], bsdf_node.inputs['Base Color'])

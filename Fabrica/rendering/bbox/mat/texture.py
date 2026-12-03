@@ -24,7 +24,7 @@ class TextureMat(BaseMat):
         tex_image_node = self.add_texture(texture_path, colorspace_settings)
 
         bsdf_node.inputs['Roughness'].default_value = roughness
-        bsdf_node.inputs['Sheen Tint'].default_value = sheen_tint
+        bsdf_node.inputs['Sheen Tint'].default_value = 0.5
         bsdf_node.inputs['Alpha'].default_value = alpha
 
         links.new(tex_image_node.outputs['Color'], hsv_node.inputs['Color'])

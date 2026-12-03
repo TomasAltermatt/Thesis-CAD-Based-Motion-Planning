@@ -20,9 +20,9 @@ class TransparentMat(BaseMat):
         bc_node, _ = self.add_color(color)
 
         bsdf_node.inputs['Alpha'].default_value = alpha
-        bsdf_node.inputs['Transmission Weight'].default_value = transmission
+        bsdf_node.inputs['Transmission'].default_value = transmission
         bsdf_node.inputs['Roughness'].default_value = roughness
-        bsdf_node.inputs['Sheen Tint'].default_value = sheen_tint
+        bsdf_node.inputs['Sheen Tint'].default_value = 0.5
         bsdf_node.inputs['Metallic'].default_value = metallic
 
 

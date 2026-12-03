@@ -7,4 +7,4 @@ class InvisibleMat(BaseMat):
         nodes = self.nodes
 
         bsdf_node = nodes['Principled BSDF']
-        bsdf_node.inputs['Transmission Weight'].default_value = transmission_weight
+        bsdf_node.inputs['Transmission'].default_value = transmission_weight
