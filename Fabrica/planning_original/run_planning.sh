@@ -5,6 +5,10 @@ ASSEMBLY=$2
 SETUP=${3:-panda}
 ASSEMBLY_DIR=${4:-fabrica}
 
+# Extract the run index number from EXP_NAME (e.g., "manip_ablation_3" -> 3)
+RUN_IDX=$(echo "$EXP_NAME" | grep -o '[0-9]*$')
+SEED=${RUN_IDX:-0} # Fallback to 0 if no number is found
+
 ARM=""
 GRIPPER=""
 FT_SENSOR=""
@@ -26,28 +30,28 @@ elif [ "$SETUP" == "ur5e" ]; then
   GRIPPER="robotiq-85"
   FT_SENSOR="none"
 else
-  echo "Error: Unsupported SETUP value '$SETUP'. Please use 'panda' or 'xarm7' or 'ur5e'."
+  echo "Error: Unsupported SETUP value '$SETUP'. Please use 'panda', 'xarm7', 'ur5e', or 'yumi'."
   exit 1
 fi
 
 export OMP_NUM_THREADS=1
 
-echo "Running precedence and path planning..."
-python planning_original/run_preced_plan.py --assembly-dir assets/$ASSEMBLY_DIR/$ASSEMBLY --log-dir logs/$EXP_NAME/$ASSEMBLY/original --num-proc 12 --arm $ARM
+# echo "Running precedence and path planning with seed $SEED..."
+# python planning_original/run_preced_plan.py --assembly-dir assets/$ASSEMBLY_DIR/$ASSEMBLY --log-dir logs/$EXP_NAME/$ASSEMBLY/original --num-proc 12 --arm $ARM
 
-echo "Running grasp and arm IK generation..."
-python planning_original/run_grasp_arm_gen.py --assembly-dir assets/$ASSEMBLY_DIR/$ASSEMBLY --log-dir logs/$EXP_NAME/$ASSEMBLY/original --num-proc 50 --max-n-grasp 140 --arm $ARM --gripper $GRIPPER --ft-sensor $FT_SENSOR
+# echo "Running grasp and arm IK generation with seed $SEED..."
+# python planning_original/run_grasp_arm_gen.py --assembly-dir assets/$ASSEMBLY_DIR/$ASSEMBLY --log-dir logs/$EXP_NAME/$ASSEMBLY/original --num-proc 50 --max-n-grasp 140 --arm $ARM --gripper $GRIPPER --ft-sensor $FT_SENSOR --seed $SEED
 
-echo "Running sequence planning..."
-python planning_original/run_seq_plan.py --assembly-dir assets/$ASSEMBLY_DIR/$ASSEMBLY --log-dir logs/$EXP_NAME/$ASSEMBLY/original --plot
+# echo "Running sequence planning..."
+# python planning_original/run_seq_plan.py --assembly-dir assets/$ASSEMBLY_DIR/$ASSEMBLY --log-dir logs/$EXP_NAME/$ASSEMBLY/original  --plot
 
-echo "Running sequence optimization..."
-python planning_original/run_seq_opt.py --log-dir logs/$EXP_NAME/$ASSEMBLY/original --plot
+# echo "Running sequence optimization..."
+# python planning_original/run_seq_opt.py --log-dir logs/$EXP_NAME/$ASSEMBLY/original --plot
 
-echo "Running fixture generation..."
-python planning_original/run_fixture_gen.py --assembly-dir assets/$ASSEMBLY_DIR/$ASSEMBLY --log-dir logs/$EXP_NAME/$ASSEMBLY/original --optimized
+# echo "Running fixture generation with seed $SEED..."
+# python planning_original/run_fixture_gen.py --assembly-dir assets/$ASSEMBLY_DIR/$ASSEMBLY --log-dir logs/$EXP_NAME/$ASSEMBLY/original --optimized --seed $SEED
 
-echo "Running complete motion planning..."
-python planning_original/run_motion_plan.py --assembly-dir assets/$ASSEMBLY_DIR/$ASSEMBLY --log-dir logs/$EXP_NAME/$ASSEMBLY/original --optimized
+echo "Running complete motion planning with seed $SEED..."
+python planning_original/run_motion_plan.py --assembly-dir assets/$ASSEMBLY_DIR/$ASSEMBLY --log-dir logs/$EXP_NAME/$ASSEMBLY/original --optimized --seed $SEED
 
 echo "Done."

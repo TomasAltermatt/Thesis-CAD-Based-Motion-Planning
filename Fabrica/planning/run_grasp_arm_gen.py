@@ -204,6 +204,7 @@ class GraspArmGenerator(GraspGenerator):
         else:
             part_transforms = [self.part_final_transforms[part_id]]
 
+
         # grasp = get_antipodal_aligned_grasp(self.gripper_type, grasp) # NOTE: seems unstable for control
 
         # we return this to store the feasible grasps for move and hold

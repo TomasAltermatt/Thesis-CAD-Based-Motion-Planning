@@ -212,7 +212,7 @@ def run_preced_plan(assembly_dir, log_dir, arm_type, num_proc=1, inner_num_proc=
                         part_ids_list=master_part_ids, 
                         matrices_dict=directional_matrices_OBB
                     )
-                    print(f"[DEBUG] Part {part_move} has OBB free directions: {free_dirs_obb}")
+                    #print(f"[DEBUG] Part {part_move} has OBB free directions: {free_dirs_obb}")
 
                     # revise if we have feasible directions
                     if len(free_dirs_obb) > 0:

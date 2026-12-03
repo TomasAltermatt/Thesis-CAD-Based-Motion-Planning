@@ -18,16 +18,40 @@ from planning.robot.util_arm import get_arm_chain
 import random
 from json_load_append import update_json_stats
 
-# Combined Cost Weights
+# Combined Cost Weights (logs/main configuration)
+# WEIGHTS = {
+#     'move': 1.0,     
+#     'hold': 1.0,     
+#     'dynamic': 1.0,  
+#     'static': 0.4,    
+#     'role_swap': 0.1,    # A massive tax. The robot will refuse to juggle.
+#     'grasp_switch': 0.25,
+#     'manipulability': 0.2 # added yoshikawa index to calculation
+# }
+# dynamic 20% = 0.2
+# static 20% = 0.08
+
+#Combined Cost Weights (logs/main_ablation80 configuration)
+# WEIGHTS = {
+#     'move': 1.0,     
+#     'hold': 1.0,     
+#     'dynamic': 0.8,  
+#     'static': 0.32,    
+#     'role_swap': 0.1,    # A massive tax. The robot will refuse to juggle.
+#     'grasp_switch': 0.25,
+#     'manipulability': 0.2 # added yoshikawa index to calculation
+# }
+# Combined Cost Weights (logs/main_ablation60 configuration)
 WEIGHTS = {
     'move': 1.0,     
     'hold': 1.0,     
-    'dynamic': 1.0,  
-    'static': 0.4,    
+    'dynamic': 0.6,  
+    'static': 0.24,    
     'role_swap': 0.1,    # A massive tax. The robot will refuse to juggle.
     'grasp_switch': 0.25,
     'manipulability': 0.2 # added yoshikawa index to calculation
 }
+print(f"[run_seq_opt] Using WEIGHTS: {WEIGHTS}")
 tolerances = [0.0, 0.02, 0.002, 0.0]
 tolerance_caps = [0.0, 0.08, 0.015, 0.0]
 # 1. Base maximum for a single np.linalg.norm() on a 7-DOF arm

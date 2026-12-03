@@ -90,8 +90,10 @@ def run_preced_plan(assembly_dir, log_dir, arm_type, num_proc=1, inner_num_proc=
     t_start = time()
     total_simulations_run = 0  # <--- Initialize global counter here
 
+    iteration = 0  # <--- Track tier iterations
     while len(parts_assembled) > 1:
         tier = {}
+        tier_sims = 0  # <--- Initialize counter for the current tier
 
         args, kwargs = [], []
         for part_move in parts_assembled:
@@ -103,11 +105,14 @@ def run_preced_plan(assembly_dir, log_dir, arm_type, num_proc=1, inner_num_proc=
         # build the tier per part with action an path, executed in parallel
         for (action, path, sim_count), ret_arg, _ in parallel_execute(check_assemblable_parallel, args, kwargs, num_proc=num_proc, return_args=True, show_progress=verbose, desc='check_assemblable'):
             total_simulations_run += sim_count
+            tier_sims += sim_count  # <--- Accumulate simulations for this specific tier
             if action is not None:
                 part_move = ret_arg[-1]
                 parts_assembled.remove(part_move)
                 tier[part_move] = {'action': action, 'path': path}
-                #print(f'Action for part {part_move}: {action}')
+
+        iteration += 1
+        print(f'[Tier {iteration}] Assemblies remaining: {len(parts_assembled) + len(tier)} | Simulations run in this tier: {tier_sims}')
 
         if len(tier) == 0:
             raise ValueError(f'[run_preced_plan] No parts in {parts_assembled} can be disassembled ({assembly_dir})')
