@@ -14,12 +14,11 @@ def main():
 
     # Defined in strict order to satisfy data dependencies
     scripts_to_run = [
+        "preced_plan_comparison.py",      # Generates CSVs for precedence plan comparison
         "analyze_insertion_kinematics.py", # Extracts data to .pkl
         "plot_insertion_kinematics.py",    # Requires the .pkl from above
-        "full_joint_trajectories.py",
         "get_log_comparison.py",
         "get_move_hold_scores.py",
-        "plot_manipulability.py"
     ]
 
     print(f"=== Starting Batch Results Processing for: {args.test_name} ===")
